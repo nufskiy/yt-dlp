@@ -1,4 +1,4 @@
-# Сборка yt-dlp для Windows и перенос веток между форками
+# Сборка yt-dlp для Windows и работа с форками
 
 ## 1. Собрать `yt-dlp.exe` для Windows x64
 
@@ -21,7 +21,33 @@ py -V:3.14 -m bundle.pyinstaller
 
 На компьютере, где запускается готовый `.exe`, Python не нужен. `ffmpeg` и `ffprobe` в сборку не входят: для склейки видео и аудио их нужно установить отдельно.
 
-## 2. Забрать ветку из чужого форка в свой
+## 2. Обновить свой форк из оригинального репозитория
+
+**На GitHub:** открой свой форк, выбери ветку `master` и нажми **Sync fork → Update branch**. Чтобы после этого обновить и локальную копию, выполни:
+
+```powershell
+git switch master
+git pull --ff-only origin master
+```
+
+**Через PowerShell:** в локальном клоне проверь `git remote -v`: `origin` должен указывать на твой форк, а `upstream` — на оригинальный репозиторий. Если `upstream` ещё не добавлен, выполни один раз:
+
+```powershell
+git remote add upstream https://github.com/yt-dlp/yt-dlp.git
+```
+
+Затем обнови локальную ветку и отправь изменения в свой форк:
+
+```powershell
+git fetch upstream
+git switch master
+git merge upstream/master
+git push origin master
+```
+
+Слияние сохраняет твои коммиты. Если возникнут конфликты, разреши их и заверши слияние перед `git push`.
+
+## 3. Забрать ветку из чужого форка в свой
 
 Выполни команды в локальном клоне. Проверь через `git remote -v`, что `origin` указывает **на твой форк**. Замени `OTHER_USER` на владельца чужого форка, а `feature-branch` — на имя исходной ветки:
 
